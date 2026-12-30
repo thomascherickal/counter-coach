@@ -5,7 +5,7 @@
 textarea { width: 100%; resize: vertical; }
 .terms, .script { list-style: none; padding-left: 0; }
 .terms li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: 0.25rem 0; }
-.script .line { border-left: 8px solid var(--accent); }
+.script .line { }
 .line p, .flash p { overflow-wrap: anywhere; }
 .pause { background: var(--raised); border: 3px dashed var(--accent2); text-align: center; }
 .script .pause { border-left: 3px dashed var(--accent2); }
