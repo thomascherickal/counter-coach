@@ -28,6 +28,17 @@ export const app = {
   },
   labels: { offers: 'offers', drafts: 'edited emails', marks: 'card ratings', calls: 'call logs' },
   sample,
+  explain: {
+    what: "Counter Coach turns your own numbers into a calm negotiation call script and an email, then lets you rehearse the replies. It writes only what you typed, never claims you have another offer, and shows missing details as brackets. General guidance, not legal or financial advice.",
+    steps: [
+      "Open Numbers and enter the offer, the band you researched, your walk-away figure and up to three results.",
+      "Read your position: where the offer sits against the band.",
+      "Open Script for the call and Email for the written version.",
+      "Open Practice and rehearse the replies to common pushbacks.",
+      "After the call, open After the call and tick each term as it arrives in writing.",
+    ],
+    preview: "script",
+  },
   ai: {
     queries: [
       "Help me open the negotiation call in a calm, friendly way.",

@@ -9,7 +9,7 @@ async function tabTo(page, locator) {
 }
 
 test('type the numbers, get the script, rehearse in call mode, by keyboard', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./#/');
   const fill = async (label, value) => {
     await tabTo(page, page.getByLabel(label, { exact: true }));
     await page.keyboard.type(value);
