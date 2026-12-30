@@ -1,0 +1,16 @@
+[
+  ["src/rules/numbers.js", "0.75 * (high - low)", "0.7 * (high - low)"],
+  ["src/rules/numbers.js", "n.low > n.high", "false"],
+  ["src/rules/numbers.js", "p.offered < p.anchor", "p.offered <= p.anchor"],
+  ["src/rules/numbers.js", "* 1000) / 10", "* 100) / 1"],
+  ["src/rules/numbers.js", "p.offered < p.walkaway", "false"],
+  ["src/rules/numbers.js", "p.offered < p.low", "p.offered < p.low - 5000"],
+  ["src/rules/numbers.js", "p.anchor > p.high", "false"],
+  ["src/rules/script.js", ".slice(0, 3)", ".slice(0, 5)"],
+  ["src/rules/script.js", "if (offer.process) cards.push", "cards.push"],
+  ["src/rules/script.js", "fallbacks = rest;", "fallbacks = terms;"],
+  ["src/rules/deck.js", "< 3;", "< 4;"],
+  ["src/rules/deck.js", "rest.splice(3, 0, card)", "rest.splice(2, 0, card)"],
+  ["src/rules/deck.js", "({ Shaky: 0, Smooth: 2 })", "({ Shaky: 2, Smooth: 0 })"],
+  ["src/rules/cards.js", "'band', 'best', 'deadline'", "'band', 'deadline', 'best'"]
+]
