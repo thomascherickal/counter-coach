@@ -82,10 +82,10 @@ describe('script, call mode and email', () => {
     await settle();
     go(ctx, 'email');
     expect(labelled('Body').value).toBe('My words');
-    expect($$('.note.warn')).toHaveLength(0);
+    expect($$('main .note.warn')).toHaveLength(0);
     await ctx.store.update((d) => { d.offers[0].anchor = '118000'; });
     ctx.rerender();
-    expect($('.note.warn').textContent).toContain('numbers have changed');
+    expect($('main .note.warn').textContent).toContain('numbers have changed');
     await press('Rebuild from my numbers (replaces your edits)');
     expect(labelled('Body').value).toContain('Hi Priya');
   });

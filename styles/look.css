@@ -105,7 +105,8 @@ fieldset.card > legend + * { clear: both; }
 [data-theme='professional'] main { padding-block: 1rem 2rem; }
 [data-theme='professional'] .banners .banner { border: 0; border-block: 3px double var(--accent); border-radius: 0; background: none; justify-content: center; }
 :where([data-theme='professional']) input, :where([data-theme='professional']) select, :where([data-theme='professional']) textarea { border-radius: 4px; }
-@media (min-width: 64rem) {
+/* With the assistant docked (24rem or so) the page is far narrower than the screen: the side menu waits for 80rem. */
+@media (min-width: 80rem) {
   [data-theme='professional'] #app { display: grid; grid-template: auto auto 1fr auto / 15rem minmax(0, 1fr); column-gap: 1.5rem; }
   [data-theme='professional'] .top { grid-column: 1 / -1; }
   [data-theme='professional'] .tabs { grid-area: 2 / 1 / 5 / 2; flex-direction: column; width: 100%; max-width: none; margin: 0; padding: 1.5rem 1rem; border: 0; border-right: 1px solid var(--line); border-radius: 0; background: var(--surface); }
@@ -155,6 +156,7 @@ fieldset.card > legend + * { clear: both; }
 :where([data-theme='techno']) h1 { font-size: clamp(1.5rem, 5vw, 2.1rem); color: var(--accent); }
 :where([data-theme='techno']) h1::before { content: "> "; color: var(--accent2); }
 :where([data-theme='techno']) .card { background: radial-gradient(circle at 18px 16px, var(--d1) 5px, transparent 5.5px), radial-gradient(circle at 36px 16px, var(--d2) 5px, transparent 5.5px), radial-gradient(circle at 54px 16px, var(--d3) 5px, transparent 5.5px), linear-gradient(var(--raised), var(--raised)) top / 100% 32px no-repeat, var(--surface); border: 1px solid var(--line); border-radius: 10px; padding-top: 3rem; box-shadow: 0 0 24px rgb(0 0 0 / 0.3); }
+[data-theme='techno'] .sample-cards > .card { padding-top: 3rem; } /* clear the window dots */
 :where([data-theme='techno']) .btn { border-radius: 4px; }
 :where([data-theme='techno']) .btn.primary { background: linear-gradient(110deg, var(--btn), var(--btn2)); border-color: transparent; }
 [data-theme='techno'] .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 0.6rem; }

@@ -5,7 +5,23 @@ import { callScreen } from './call-screen.js';
 import { emailScreen } from './email-screen.js';
 import { practiceScreen } from './practice.js';
 import { afterScreen } from './after.js';
-import { TONES } from '../rules/words.js';
+import { TONES, TERMS } from '../rules/words.js';
+import { figure, defaultAnchor, money } from '../rules/numbers.js';
+import { CARDS } from '../rules/cards.js';
+
+const cash = (o, key) => money(figure(o[key]), o.currency);
+const offerCard = (o) => ({ title: `${o.role} at ${o.company}`, lines: [`Recruiter: ${o.recruiter}`, `Offered ${cash(o, 'offered')} a ${o.period}. Band ${cash(o, 'low')} to ${cash(o, 'high')}. Walk-away ${cash(o, 'walkaway')}.`,
+  `Left blank, your anchor is ${money(defaultAnchor(figure(o.low), figure(o.high)), o.currency)}.`, // ponytail: the sample offer leaves its anchor blank
+  `Results: ${o.proofs.map((p) => p.text).filter(Boolean).join('; ')}.`],
+tags: TERMS.filter(([id]) => o.terms.find((t) => t.id === id).on).map(([, name]) => name) });
+const markCard = (m) => ({ title: CARDS.find((c) => c.id === m.id).front, lines: [`Rated ${new Date(m.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`, CARDS.find((c) => c.id === m.id).why] });
+/** The Sample Data tab: the offer by company, practice ratings by how they went. Drafts and call logs start empty. */
+const sampleView = {
+  sections: [
+    { collection: 'offers', title: 'Offer', groupBy: (r) => r.company, item: offerCard },
+    { collection: 'marks', title: 'Card ratings', groupBy: (r) => r.rating, item: markCard },
+  ],
+};
 
 const common = { id: 'str', updatedAt: 'num', sample: { opt: 'bool' } };
 const offer = {
@@ -28,6 +44,7 @@ export const app = {
   },
   labels: { offers: 'offers', drafts: 'edited emails', marks: 'card ratings', calls: 'call logs' },
   sample,
+  sampleView,
   explain: {
     what: "Counter Coach turns your own numbers into a calm negotiation call script and an email, then lets you rehearse the replies. It writes only what you typed, never claims you have another offer, and shows missing details as brackets. General guidance, not legal or financial advice.",
     steps: [
