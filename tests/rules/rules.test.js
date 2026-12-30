@@ -48,6 +48,13 @@ describe('script and email', () => {
     const o = offer({ noNumberYet: false, offered: '30', terms: [{ id: 'leave', on: true }, { id: 'title', on: true }] });
     expect(callScript(o, position(o)).filter((c) => c.title.startsWith('If not')).map((c) => c.title)).toEqual(['If not: Better title']);
   });
+  it('reads aloud as one reason, and never says "that" about a question', () => {
+    const two = [{ text: 'I did 1', link: '' }, { text: 'I did 2', link: '' }];
+    const ask = offer({ noNumberYet: false, offered: '15', tone: 'Warm', proofs: two });
+    expect(callScript(ask, position(ask))[1].text).toContain('work I bring: I did 1; and I did 2.');
+    const scope = offer({ tone: 'Warm', proofs: two });
+    expect(callScript(scope, position(scope))[1].text).toContain('So you know what I would bring: I did 1; and I did 2.');
+  });
   it('climbs the ladder one term at a time', () => {
     const o = offer({ noNumberYet: false, offered: '30', terms: [{ id: 'remote', on: true }, { id: 'nope', on: true }, { id: 'title', on: true }, { id: 'leave', on: false }] });
     expect(chosenTerms(o)).toHaveLength(2);

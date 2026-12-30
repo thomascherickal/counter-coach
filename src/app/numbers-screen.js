@@ -32,6 +32,8 @@ export function numbersScreen(ctx) {
     set('anchor', '');
     ctx.announce('Anchor reset.');
   });
+  const walk = amount('walkaway', 'Walk-away figure', 'Private. It never appears in the script, email, copy or print.');
+  walk.classList.add('no-print');
   showAnchor();
   const go = async () => {
     saver.touch();
@@ -46,7 +48,7 @@ export function numbersScreen(ctx) {
         input('currency', 'Currency', { maxlength: 5 }), field('Salary period', select(offer.period, ['year', 'month'], { onchange: (e) => set('period', e.target.value) })),
         amount('offered', 'Offered base'), check('noNumberYet', 'They have not named a number yet')),
       h('section', { class: 'card' }, h('h2', null, 'Your range'), amount('low', 'Band low'), amount('high', 'Band high'), anchor, hint, reset,
-        amount('walkaway', 'Walk-away figure', 'Private. It never appears in the script, email, copy or print.'))),
+        walk)),
     proofInputs(offer, saver),
     termList(offer, saver),
     h('section', { class: 'card' }, field('Tone', select(offer.tone, TONES, { onchange: (e) => set('tone', e.target.value) })),

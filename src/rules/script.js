@@ -19,10 +19,11 @@ export function callScript(offer, p) {
   const w = WORDS[offer.tone];
   const who = names(offer);
   const terms = chosenTerms(offer);
-  const reasons = proofs(offer).slice(0, 2).map((proof) => w.because(proof)).join(' ');
+  const spoken = proofs(offer).slice(0, 2).join('; and ');
+  const reasons = w.because(spoken);
   const cards = [{ title: 'Thank them', text: w.thanks(who) }];
   let fallbacks = terms;
-  if (p.offered === null) cards.push({ title: 'Ask about scope', text: `${w.scope()} ${reasons}` });
+  if (p.offered === null) cards.push({ title: 'Ask about scope', text: `${w.scope()} ${w.context(spoken)}` });
   else if (asksForBase(p)) cards.push({ title: 'Your ask', text: `${w.ask(money(p.anchor, offer.currency), offer.period)} ${reasons}` });
   else {
     const [first, ...rest] = terms;

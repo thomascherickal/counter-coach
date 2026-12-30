@@ -29,4 +29,7 @@ test('type the numbers, get the script, rehearse in call mode, by keyboard', asy
   await expect(page.locator('.stage')).toContainText('115,000');
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('.stage')).toContainText('Count to ten');
+  await page.goto('./#/');
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.getByLabel('Walk-away figure')).toBeHidden();
 });

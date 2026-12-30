@@ -18,6 +18,7 @@ export const WORDS = {
   Warm: {
     thanks: (o) => `Thank you so much, ${o.recruiter}. I am really pleased, and I can see myself doing great work as ${o.role} at ${o.company}.`,
     scope: () => 'Before we talk figures, could you tell me more about the scope of the role and the band you have in mind for it?',
+    context: (proof) => `So you know what I would bring: ${proof}.`,
     because: (proof) => `I say that because of the work I bring: ${proof}.`,
     ask: (amount, per) => `Based on my research, I was hoping for a base of ${amount} a ${per}. Is there room to get there?`,
     other: (term) => `I am very happy with the base. Could we look at ${term}?`,
@@ -30,6 +31,7 @@ export const WORDS = {
   Plain: {
     thanks: (o) => `Thank you, ${o.recruiter}. I am interested in the ${o.role} role at ${o.company}.`,
     scope: () => 'Can you tell me the scope of the role and the band for it?',
+    context: (proof) => `For context: ${proof}.`,
     because: (proof) => `My reason: ${proof}.`,
     ask: (amount, per) => `I am looking for a base of ${amount} a ${per}. Can you do that?`,
     other: (term) => `The base works. Can we add ${term}?`,
@@ -42,6 +44,7 @@ export const WORDS = {
   Formal: {
     thanks: (o) => `Thank you, ${o.recruiter}. I appreciate the offer and I am keen to discuss the ${o.role} position at ${o.company}.`,
     scope: () => 'Before discussing figures, may I ask about the scope of the position and the band assigned to it?',
+    context: (proof) => `For context, my record includes the following: ${proof}.`,
     because: (proof) => `This reflects my record, for example: ${proof}.`,
     ask: (amount, per) => `Having researched the market, I would ask for a base salary of ${amount} a ${per}. Would that be possible?`,
     other: (term) => `The base salary is satisfactory. Might we discuss ${term}?`,
