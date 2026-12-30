@@ -28,6 +28,20 @@ export const app = {
   },
   labels: { offers: 'offers', drafts: 'edited emails', marks: 'card ratings', calls: 'call logs' },
   sample,
+  ai: {
+    queries: [
+      "Help me open the negotiation call in a calm, friendly way.",
+      "What should I say if the recruiter asks for my number first?",
+      "Write a short email asking for a higher base salary.",
+      "How do I respond when they say the budget is fixed?",
+      "Which parts of an offer can I negotiate besides salary?",
+      "Rehearse with me: play the recruiter and push back on my ask.",
+      "How do I use a competing offer without sounding like a threat?",
+      "What is a reasonable counter for my numbers, and why?",
+      "How do I ask for time to decide without losing the offer?",
+      "Write a gracious acceptance email once we agree.",
+    ],
+  },
   routes: [
     { path: '', label: 'Numbers', render: numbersScreen },
     { path: 'script', label: 'Script', render: scriptScreen },

@@ -8,7 +8,7 @@ A negotiation call script and email built from your own numbers. Free, private a
 
 ## What it does
 
-Turns the offer, your band and your results into a call script and an email from fixed templates, with practice cards for the replies. It writes no AI text, looks up no salaries and sends nothing.
+Turns the offer, your band and your results into a call script and an email from fixed templates, with practice cards for the replies. It looks up no salaries and sends nothing unless you use the optional AI assistant with your own OpenRouter key.
 
 ## Run it
 

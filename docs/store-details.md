@@ -23,7 +23,7 @@ It writes only what you typed. Missing details show as brackets, and it never cl
 
 ## Privacy and offline use
 
-Your numbers stay in your browser. There is no account, no tracking and no AI, and the app never sends anything. After the first visit it works with no connection.
+Your numbers stay in your browser. There is no account and no tracking, and the app sends nothing by itself. An optional AI assistant works only with your own OpenRouter key, and only what you ask it leaves the device. After the first visit it works with no connection.
 
 ## Install it
 

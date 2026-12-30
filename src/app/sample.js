@@ -1,4 +1,5 @@
 import { blankOffer } from './state.js';
+import { MARKS } from './sample-marks.js';
 
 export function sample(now) {
   const tag = { updatedAt: now, sample: true };
@@ -9,5 +10,7 @@ export function sample(now) {
     proofs: [{ text: 'I cut a nightly report job from 3 hours to 20 minutes', link: '' }, { text: 'I moved 40 pipelines with no data loss', link: '' }, { text: '', link: '' }],
   });
   offer.terms = offer.terms.map((t) => ({ ...t, on: ['signing', 'review', 'leave'].includes(t.id) }));
-  return { offers: [{ ...offer, ...tag }], drafts: [], marks: [], calls: [] };
+  // Drafts and calls hold one record each (ids 'email' and 'call'), so they stay empty.
+  const marks = MARKS.map(([id, rating, back]) => ({ id, rating, at: now - back * 86400000, ...tag }));
+  return { offers: [{ ...offer, ...tag }], drafts: [], marks, calls: [] };
 }

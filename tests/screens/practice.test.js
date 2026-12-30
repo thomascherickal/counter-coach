@@ -27,7 +27,7 @@ describe('practice and after', () => {
   it('fills replies with the numbers', async () => {
     const ctx = await start('', { sample: true });
     go(ctx, 'practice');
-    expect(stage()).toContain('24 to go');
+    expect(stage()).toContain('21 to go');
     await press('Show a calm reply');
     expect(stage()).toContain('a signing bonus');
   });
